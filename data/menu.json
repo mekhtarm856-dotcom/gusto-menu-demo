@@ -1,0 +1,1458 @@
+{
+  "source": "Gusto-Menu.pdf",
+  "currency": "MRU",
+  "brand": {
+    "id": "gusto",
+    "name": "Gusto",
+    "mascot": "img/logo.webp",
+    "wordmark": "img/wordmark.webp",
+    "heroStyle": "photo",
+    "hero": "burger-chicken",
+    "colors": {
+      "sun": "#c4271f",
+      "sunLight": "#e2473a",
+      "night": "#2b0809",
+      "ink": "#220405",
+      "cream": "#fff3e4",
+      "accent": "#ffb41f"
+    },
+    "kit": {
+      "bg": "#8f1613",
+      "ink": "#ffffff",
+      "band": "#2b0809",
+      "bandText": "#ffd37a",
+      "tint": false,
+      "single": true
+    }
+  },
+  "strings": {
+    "ar": {
+      "kicker": "برغر • بيتزا • تاكوس • عصائر",
+      "bye": "Cause Mauritanians Deserves Better",
+      "preview": "نسخة تجريبية غير رسمية. الأسماء والأسعار والصور من قائمة المطعم."
+    },
+    "fr": {
+      "kicker": "Burgers • Pizzas • Tacos • Jus",
+      "bye": "Cause Mauritanians Deserves Better",
+      "preview": "Version de démonstration non officielle. Noms, prix et photos tirés du menu du restaurant."
+    },
+    "en": {
+      "kicker": "Burgers • Pizzas • Tacos • Juices",
+      "bye": "Cause Mauritanians Deserves Better",
+      "preview": "Unofficial demo version. Names, prices and photos come from the restaurant menu."
+    }
+  },
+  "categories": [
+    {
+      "id": "chef",
+      "name": {
+        "ar": "لمسات الشيف",
+        "fr": "Saveurs Chef",
+        "en": "Chef’s specials"
+      },
+      "theme": "night"
+    },
+    {
+      "id": "burger",
+      "name": {
+        "ar": "برغر",
+        "fr": "Burgers",
+        "en": "Burgers"
+      },
+      "theme": "sun"
+    },
+    {
+      "id": "pizza",
+      "name": {
+        "ar": "بيتزا",
+        "fr": "Pizzas",
+        "en": "Pizzas"
+      },
+      "theme": "night"
+    },
+    {
+      "id": "plats",
+      "name": {
+        "ar": "أطباق",
+        "fr": "Plats",
+        "en": "Platters"
+      },
+      "theme": "sun"
+    },
+    {
+      "id": "chika",
+      "name": {
+        "ar": "شيكا",
+        "fr": "Chika",
+        "en": "Chika"
+      },
+      "theme": "night"
+    },
+    {
+      "id": "tacos",
+      "name": {
+        "ar": "تاكوس",
+        "fr": "Tacos",
+        "en": "Tacos"
+      },
+      "theme": "sun"
+    },
+    {
+      "id": "chawarma",
+      "name": {
+        "ar": "شاورما",
+        "fr": "Chawarma",
+        "en": "Chawarma"
+      },
+      "theme": "night"
+    },
+    {
+      "id": "panzerotti",
+      "name": {
+        "ar": "بانزيروتي",
+        "fr": "Panzerotti",
+        "en": "Panzerotti"
+      },
+      "theme": "sun"
+    },
+    {
+      "id": "pasticcio",
+      "name": {
+        "ar": "باستيتشو",
+        "fr": "Pasticcio",
+        "en": "Pasticcio"
+      },
+      "theme": "night",
+      "note": {
+        "ar": "القاعدة: بطاطس أو بيني",
+        "fr": "Base frites ou penne",
+        "en": "Fries or penne base"
+      }
+    },
+    {
+      "id": "pates",
+      "name": {
+        "ar": "معجنات",
+        "fr": "Pâtes",
+        "en": "Pasta"
+      },
+      "theme": "sun"
+    },
+    {
+      "id": "salades",
+      "name": {
+        "ar": "سلطات",
+        "fr": "Salades",
+        "en": "Salads"
+      },
+      "theme": "night",
+      "cold": true
+    },
+    {
+      "id": "jus",
+      "name": {
+        "ar": "عصائر",
+        "fr": "Jus",
+        "en": "Juices"
+      },
+      "theme": "sun",
+      "cold": true
+    },
+    {
+      "id": "milkshake",
+      "name": {
+        "ar": "ميلك شيك",
+        "fr": "Milkshakes",
+        "en": "Milkshakes"
+      },
+      "theme": "night",
+      "cold": true
+    },
+    {
+      "id": "fruits",
+      "name": {
+        "ar": "سلطة فواكه",
+        "fr": "Salade de fruits",
+        "en": "Fruit salad"
+      },
+      "theme": "sun",
+      "cold": true
+    }
+  ],
+  "items": [
+    {
+      "id": "chef-pastilla",
+      "cat": "chef",
+      "price": 250,
+      "name": {
+        "ar": "بسطيلة شاورما",
+        "fr": "Pastilla Chawarma",
+        "en": "Chawarma Pastilla"
+      },
+      "size": [
+        508,
+        530
+      ],
+      "desc": {
+        "ar": "صوص أندلسي، موزاريلا، شاورما، بطاطس، شيدر، بيض، صوص ثومية",
+        "fr": "Sauce andalouse, mozzarella, chawarma, frites, cheddar, œuf, sauce toumia",
+        "en": "Andalouse sauce, mozzarella, chawarma, fries, cheddar, egg, garlic sauce"
+      }
+    },
+    {
+      "id": "chef-fries",
+      "cat": "chef",
+      "price": 190,
+      "name": {
+        "ar": "مقليات ڭوسطو",
+        "fr": "Gusto Fries",
+        "en": "Gusto Fries"
+      },
+      "size": [
+        720,
+        486
+      ],
+      "desc": {
+        "ar": "بطاطس، إسكالوب، صوص بيغي، صوص باربكيو، صوص جزائري",
+        "fr": "Frites, escalope, sauce Biggy, sauce BBQ, sauce algérienne",
+        "en": "Fries, chicken escalope, Biggy sauce, BBQ sauce, Algerian sauce"
+      }
+    },
+    {
+      "id": "chef-piada",
+      "cat": "chef",
+      "price": 300,
+      "name": {
+        "ar": "بيادا دي بولو",
+        "fr": "Piada Di Pollo",
+        "en": "Piada Di Pollo"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "desc": {
+        "ar": "صوص بيستو، موزاريلا، عجينة خاصة، إسكالوب، شيدر، بيض، ذرة، صوص جبن، طماطم، خس",
+        "fr": "Sauce pesto, mozzarella, pâte spéciale, escalope, cheddar, œuf, maïs, sauce fromage, tomate, laitue",
+        "en": "Pesto, mozzarella, special dough, chicken escalope, cheddar, egg, corn, cheese sauce, tomato, lettuce"
+      }
+    },
+    {
+      "id": "burger-cheese",
+      "cat": "burger",
+      "price": 160,
+      "name": {
+        "ar": "شيز برغر",
+        "fr": "Cheese Burger",
+        "en": "Cheese Burger"
+      },
+      "size": [
+        720,
+        601
+      ],
+      "desc": {
+        "ar": "لحم بقري، شيدر، خس، طماطم، بصل، مخلل، صوص خاص",
+        "fr": "Steak haché, cheddar, laitue, tomate, oignon, cornichon, sauce spéciale",
+        "en": "Beef patty, cheddar, lettuce, tomato, onion, pickle, special sauce"
+      }
+    },
+    {
+      "id": "burger-chicken",
+      "cat": "burger",
+      "price": 160,
+      "name": {
+        "ar": "برغر دجاج",
+        "fr": "Chicken Burger",
+        "en": "Chicken Burger"
+      },
+      "size": [
+        720,
+        610
+      ],
+      "desc": {
+        "ar": "دجاج مقرمش، شيدر، خس، طماطم، صوص خاص",
+        "fr": "Poulet croustillant, cheddar, laitue, tomate, sauce spéciale",
+        "en": "Crispy chicken, cheddar, lettuce, tomato, special sauce"
+      }
+    },
+    {
+      "id": "burger-egg",
+      "cat": "burger",
+      "price": 180,
+      "name": {
+        "ar": "برغر بالبيض",
+        "fr": "Egg Burger",
+        "en": "Egg Burger"
+      },
+      "size": [
+        720,
+        595
+      ],
+      "desc": {
+        "ar": "لحم بقري، بيض مقلي، شيدر، خس، طماطم، بصل، مخلل، صوص خاص",
+        "fr": "Steak haché, œuf au plat, cheddar, laitue, tomate, oignon, cornichon, sauce spéciale",
+        "en": "Beef patty, fried egg, cheddar, lettuce, tomato, onion, pickle, special sauce"
+      }
+    },
+    {
+      "id": "burger-double-cheese",
+      "cat": "burger",
+      "price": 220,
+      "name": {
+        "ar": "دوبل تشيز",
+        "fr": "Double Cheese",
+        "en": "Double Cheese"
+      },
+      "size": [
+        695,
+        630
+      ],
+      "desc": {
+        "ar": "قطعتا لحم، شيدر مضاعف، خس، طماطم، بصل، مخلل، صوص خاص",
+        "fr": "Double steak, double cheddar, laitue, tomate, oignon, cornichon, sauce spéciale",
+        "en": "Double beef patty, double cheddar, lettuce, tomato, onion, pickle, special sauce"
+      }
+    },
+    {
+      "id": "burger-double-chicken",
+      "cat": "burger",
+      "price": 220,
+      "name": {
+        "ar": "دوبل تشيكن",
+        "fr": "Double Chicken",
+        "en": "Double Chicken"
+      },
+      "size": [
+        686,
+        614
+      ],
+      "desc": {
+        "ar": "دجاج مقرمش مضاعف، شيدر مضاعف، خس، طماطم، صوص خاص",
+        "fr": "Double poulet croustillant, double cheddar, laitue, tomate, sauce spéciale",
+        "en": "Double crispy chicken, double cheddar, lettuce, tomato, special sauce"
+      }
+    },
+    {
+      "id": "burger-mexican",
+      "cat": "burger",
+      "price": 260,
+      "name": {
+        "ar": "برغر مكسيكي",
+        "fr": "Mexican Burger",
+        "en": "Mexican Burger"
+      },
+      "size": [
+        720,
+        538
+      ],
+      "desc": {
+        "ar": "خس، أفوكادو، قطعتا لحم، بيض، جامبون",
+        "fr": "Laitue, avocat, double steak, œuf, jambon",
+        "en": "Lettuce, avocado, double steak, egg, jambon"
+      }
+    },
+    {
+      "id": "burger-hawaiian",
+      "cat": "burger",
+      "price": 260,
+      "name": {
+        "ar": "برغر هاواي",
+        "fr": "Burger Hawaïen",
+        "en": "Hawaiian Burger"
+      },
+      "size": [
+        720,
+        581
+      ],
+      "desc": {
+        "ar": "خس، قطعتا لحم، جبن مضاعف، بصل مكرمل، أناناس",
+        "fr": "Laitue, double steak, double fromage, oignons caramélisés, ananas",
+        "en": "Lettuce, double steak, double cheese, caramelised onions, pineapple"
+      }
+    },
+    {
+      "id": "pizza-margherita",
+      "cat": "pizza",
+      "price": 180,
+      "name": {
+        "ar": "مارغريتا",
+        "fr": "Margarita",
+        "en": "Margarita"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-jambon",
+      "cat": "pizza",
+      "price": 220,
+      "name": {
+        "ar": "جامبو",
+        "fr": "Jambon",
+        "en": "Jambon"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-poulet",
+      "cat": "pizza",
+      "price": 220,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-4saisons",
+      "cat": "pizza",
+      "price": 250,
+      "name": {
+        "ar": "4 فصول",
+        "fr": "4 Saisons",
+        "en": "Four Seasons"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-fruits-de-mer",
+      "cat": "pizza",
+      "price": 250,
+      "name": {
+        "ar": "فواكه البحر",
+        "fr": "Fruits de Mer",
+        "en": "Seafood"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-kefta",
+      "cat": "pizza",
+      "price": 200,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Kefta",
+        "en": "Kefta"
+      },
+      "size": [
+        717,
+        717
+      ]
+    },
+    {
+      "id": "pizza-thon",
+      "cat": "pizza",
+      "price": 200,
+      "name": {
+        "ar": "تون",
+        "fr": "Thon",
+        "en": "Tuna"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-gusto",
+      "cat": "pizza",
+      "price": 300,
+      "name": {
+        "ar": "غوستو",
+        "fr": "Gusto",
+        "en": "Gusto"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "pizza-chawarma",
+      "cat": "pizza",
+      "price": 220,
+      "name": {
+        "ar": "شاورما",
+        "fr": "Chawarma",
+        "en": "Chawarma"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-brochettes",
+      "cat": "plats",
+      "price": 250,
+      "name": {
+        "ar": "بروشيت",
+        "fr": "Brochettes",
+        "en": "Skewers"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-crispy",
+      "cat": "plats",
+      "price": 280,
+      "name": {
+        "ar": "دجاج كريسبي",
+        "fr": "Poulet Crispy",
+        "en": "Crispy Chicken"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-crevettes",
+      "cat": "plats",
+      "price": 280,
+      "name": {
+        "ar": "كروفيت",
+        "fr": "Crevettes",
+        "en": "Prawns"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-nuggets",
+      "cat": "plats",
+      "price": 250,
+      "name": {
+        "ar": "ناغت",
+        "fr": "Nuggets",
+        "en": "Nuggets"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-eminces",
+      "cat": "plats",
+      "price": 250,
+      "name": {
+        "ar": "شرائح الدجاج",
+        "fr": "Émincés de poulet",
+        "en": "Sliced Chicken"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-sepia",
+      "cat": "plats",
+      "price": 280,
+      "name": {
+        "ar": "سيبيا",
+        "fr": "Sépia",
+        "en": "Cuttlefish"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-chawarma",
+      "cat": "plats",
+      "price": 280,
+      "name": {
+        "ar": "شاورما",
+        "fr": "Chawarma",
+        "en": "Chawarma"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-kefta",
+      "cat": "plats",
+      "price": 250,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Kefta",
+        "en": "Kefta"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-mixte",
+      "cat": "plats",
+      "price": 280,
+      "name": {
+        "ar": "ميكس",
+        "fr": "Mixte",
+        "en": "Mixed"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "plat-fruits-de-mer",
+      "cat": "plats",
+      "price": 300,
+      "name": {
+        "ar": "فواكه البحر",
+        "fr": "Fruits de Mer",
+        "en": "Seafood"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "chika-poulet",
+      "cat": "chika",
+      "price": 160,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        316
+      ]
+    },
+    {
+      "id": "chika-kefta",
+      "cat": "chika",
+      "price": 180,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Kefta",
+        "en": "Kefta"
+      },
+      "size": [
+        720,
+        329
+      ]
+    },
+    {
+      "id": "chika-chawarma",
+      "cat": "chika",
+      "price": 160,
+      "name": {
+        "ar": "شاورما",
+        "fr": "Chawarma",
+        "en": "Chawarma"
+      },
+      "size": [
+        720,
+        328
+      ]
+    },
+    {
+      "id": "chika-nugget",
+      "cat": "chika",
+      "price": 170,
+      "name": {
+        "ar": "ناجت",
+        "fr": "Nugget",
+        "en": "Nugget"
+      },
+      "size": [
+        720,
+        337
+      ]
+    },
+    {
+      "id": "chika-master-oeuf",
+      "cat": "chika",
+      "price": 190,
+      "name": {
+        "ar": "ماستر بيض",
+        "fr": "Master Œuf",
+        "en": "Master Egg"
+      },
+      "size": [
+        720,
+        331
+      ]
+    },
+    {
+      "id": "chika-extralop",
+      "cat": "chika",
+      "price": 190,
+      "name": {
+        "ar": "إكسترالوب",
+        "fr": "Extralop",
+        "en": "Extralop"
+      },
+      "size": [
+        720,
+        337
+      ]
+    },
+    {
+      "id": "tacos-poulet",
+      "cat": "tacos",
+      "price": 150,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        394
+      ],
+      "img": "tacos"
+    },
+    {
+      "id": "tacos-viande",
+      "cat": "tacos",
+      "price": 150,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Viande hachée",
+        "en": "Minced Meat"
+      },
+      "size": [
+        720,
+        394
+      ],
+      "img": "tacos"
+    },
+    {
+      "id": "tacos-chawarma",
+      "cat": "tacos",
+      "price": 150,
+      "name": {
+        "ar": "شاورما",
+        "fr": "Chawarma",
+        "en": "Chawarma"
+      },
+      "size": [
+        720,
+        394
+      ],
+      "img": "tacos"
+    },
+    {
+      "id": "tacos-nugget",
+      "cat": "tacos",
+      "price": 150,
+      "name": {
+        "ar": "ناجت",
+        "fr": "Nugget",
+        "en": "Nugget"
+      },
+      "size": [
+        720,
+        394
+      ],
+      "img": "tacos"
+    },
+    {
+      "id": "tacos-mix",
+      "cat": "tacos",
+      "price": 180,
+      "name": {
+        "ar": "ميكس",
+        "fr": "Mix",
+        "en": "Mix"
+      },
+      "size": [
+        720,
+        394
+      ],
+      "img": "tacos"
+    },
+    {
+      "id": "chawarma-solo",
+      "cat": "chawarma",
+      "price": 120,
+      "name": {
+        "ar": "شاورما صولو",
+        "fr": "Solo",
+        "en": "Solo"
+      },
+      "size": [
+        720,
+        696
+      ]
+    },
+    {
+      "id": "chawarma-big",
+      "cat": "chawarma",
+      "price": 170,
+      "name": {
+        "ar": "شاورما كبيرة",
+        "fr": "Big",
+        "en": "Big"
+      },
+      "size": [
+        678,
+        720
+      ]
+    },
+    {
+      "id": "chawarma-plat",
+      "cat": "chawarma",
+      "price": 280,
+      "name": {
+        "ar": "طبق شاورما",
+        "fr": "Plat Chawarma",
+        "en": "Chawarma Platter"
+      },
+      "size": [
+        720,
+        514
+      ],
+      "desc": {
+        "ar": "سلطة / بيني + بطاطس",
+        "fr": "Salade / penne + frites",
+        "en": "Salad / penne + fries"
+      }
+    },
+    {
+      "id": "panzerotti-poulet",
+      "cat": "panzerotti",
+      "price": 220,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        347
+      ],
+      "img": "panzerotti"
+    },
+    {
+      "id": "panzerotti-kefta",
+      "cat": "panzerotti",
+      "price": 220,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Kefta",
+        "en": "Kefta"
+      },
+      "size": [
+        720,
+        347
+      ],
+      "img": "panzerotti"
+    },
+    {
+      "id": "panzerotti-mix",
+      "cat": "panzerotti",
+      "price": 250,
+      "name": {
+        "ar": "ميكس",
+        "fr": "Mix",
+        "en": "Mix"
+      },
+      "size": [
+        720,
+        347
+      ],
+      "img": "panzerotti"
+    },
+    {
+      "id": "panzerotti-nugget",
+      "cat": "panzerotti",
+      "price": 220,
+      "name": {
+        "ar": "ناجت",
+        "fr": "Nugget",
+        "en": "Nugget"
+      },
+      "size": [
+        720,
+        347
+      ],
+      "img": "panzerotti"
+    },
+    {
+      "id": "panzerotti-fruits-de-mer",
+      "cat": "panzerotti",
+      "price": 300,
+      "name": {
+        "ar": "فواكه البحر",
+        "fr": "Fruit de mer",
+        "en": "Seafood"
+      },
+      "size": [
+        720,
+        347
+      ],
+      "img": "panzerotti"
+    },
+    {
+      "id": "pasticcio-poulet",
+      "cat": "pasticcio",
+      "price": 250,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pasticcio-kefta",
+      "cat": "pasticcio",
+      "price": 250,
+      "name": {
+        "ar": "كفتة",
+        "fr": "Kefta",
+        "en": "Kefta"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pasticcio-jambo",
+      "cat": "pasticcio",
+      "price": 250,
+      "name": {
+        "ar": "جامبو",
+        "fr": "Jambo",
+        "en": "Jambo"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pasticcio-mix",
+      "cat": "pasticcio",
+      "price": 280,
+      "name": {
+        "ar": "ميكس",
+        "fr": "Mix",
+        "en": "Mix"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pasticcio-nugget",
+      "cat": "pasticcio",
+      "price": 250,
+      "name": {
+        "ar": "ناجت",
+        "fr": "Nugget",
+        "en": "Nugget"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pasticcio-fruits-de-mer",
+      "cat": "pasticcio",
+      "price": 280,
+      "name": {
+        "ar": "فواكه البحر",
+        "fr": "Fruit de mer",
+        "en": "Seafood"
+      },
+      "size": [
+        720,
+        720
+      ],
+      "img": "pasticcio"
+    },
+    {
+      "id": "pates-bolognaise",
+      "cat": "pates",
+      "price": 250,
+      "name": {
+        "ar": "بولونيز",
+        "fr": "Bolognaise",
+        "en": "Bolognese"
+      },
+      "size": [
+        720,
+        396
+      ]
+    },
+    {
+      "id": "pates-carbonara",
+      "cat": "pates",
+      "price": 250,
+      "name": {
+        "ar": "كربونارا",
+        "fr": "Carbonara",
+        "en": "Carbonara"
+      },
+      "size": [
+        720,
+        415
+      ]
+    },
+    {
+      "id": "pates-poulet",
+      "cat": "pates",
+      "price": 250,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        424
+      ]
+    },
+    {
+      "id": "pates-fruits-de-mer",
+      "cat": "pates",
+      "price": 280,
+      "name": {
+        "ar": "فواكه البحر",
+        "fr": "Fruit de mer",
+        "en": "Seafood"
+      },
+      "size": [
+        720,
+        390
+      ]
+    },
+    {
+      "id": "salade-nicoise",
+      "cat": "salades",
+      "price": 250,
+      "name": {
+        "ar": "نيسواز",
+        "fr": "Niçoise",
+        "en": "Niçoise"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "salade-poulet",
+      "cat": "salades",
+      "price": 250,
+      "name": {
+        "ar": "دجاج",
+        "fr": "Poulet",
+        "en": "Chicken"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "salade-fish",
+      "cat": "salades",
+      "price": 250,
+      "name": {
+        "ar": "سمك",
+        "fr": "Fish",
+        "en": "Fish"
+      },
+      "size": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "jus-orange",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "برتقال",
+        "fr": "Orange",
+        "en": "Orange"
+      },
+      "size": [
+        367,
+        495
+      ]
+    },
+    {
+      "id": "jus-banane",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "موز",
+        "fr": "Banane",
+        "en": "Banana"
+      },
+      "size": [
+        331,
+        462
+      ]
+    },
+    {
+      "id": "jus-mangue",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "مانجو",
+        "fr": "Mangue",
+        "en": "Mango"
+      },
+      "size": [
+        456,
+        533
+      ]
+    },
+    {
+      "id": "jus-fraise",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "فراولة",
+        "fr": "Fraise",
+        "en": "Strawberry"
+      },
+      "size": [
+        348,
+        538
+      ]
+    },
+    {
+      "id": "jus-pomme",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "تفاح",
+        "fr": "Pomme",
+        "en": "Apple"
+      },
+      "size": [
+        381,
+        487
+      ]
+    },
+    {
+      "id": "jus-avocat",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "أفوكادو",
+        "fr": "Avocat",
+        "en": "Avocado"
+      },
+      "size": [
+        362,
+        477
+      ]
+    },
+    {
+      "id": "jus-mojito",
+      "cat": "jus",
+      "price": 120,
+      "name": {
+        "ar": "موهيتو",
+        "fr": "Mojito",
+        "en": "Mojito"
+      },
+      "size": [
+        287,
+        415
+      ]
+    },
+    {
+      "id": "jus-exotique",
+      "cat": "jus",
+      "price": 120,
+      "name": {
+        "ar": "إكزوتيك",
+        "fr": "Exotique",
+        "en": "Exotic"
+      },
+      "size": [
+        245,
+        398
+      ]
+    },
+    {
+      "id": "jus-ananas",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "أناناس",
+        "fr": "Ananas",
+        "en": "Pineapple"
+      },
+      "size": [
+        233,
+        382
+      ]
+    },
+    {
+      "id": "jus-cocktail",
+      "cat": "jus",
+      "price": 120,
+      "name": {
+        "ar": "كوكتيل",
+        "fr": "Cocktail",
+        "en": "Cocktail"
+      },
+      "size": [
+        239,
+        396
+      ]
+    },
+    {
+      "id": "jus-kiwi",
+      "cat": "jus",
+      "price": 100,
+      "name": {
+        "ar": "كيوي",
+        "fr": "Kiwi",
+        "en": "Kiwi"
+      },
+      "size": [
+        276,
+        419
+      ]
+    },
+    {
+      "id": "jus-avocatsec",
+      "cat": "jus",
+      "price": 120,
+      "name": {
+        "ar": "أفوكادو بالمكسرات",
+        "fr": "Avocat Fruit Sec",
+        "en": "Avocado & Dried Fruit"
+      },
+      "size": [
+        233,
+        420
+      ]
+    },
+    {
+      "id": "shake-choco",
+      "cat": "milkshake",
+      "price": 120,
+      "name": {
+        "ar": "شوكولاتة",
+        "fr": "Choco",
+        "en": "Chocolate"
+      },
+      "size": [
+        271,
+        576
+      ]
+    },
+    {
+      "id": "shake-vanilla",
+      "cat": "milkshake",
+      "price": 120,
+      "name": {
+        "ar": "فانيليا",
+        "fr": "Vanille",
+        "en": "Vanilla"
+      },
+      "size": [
+        267,
+        615
+      ]
+    },
+    {
+      "id": "shake-fraise",
+      "cat": "milkshake",
+      "price": 120,
+      "name": {
+        "ar": "فراولة",
+        "fr": "Fraise",
+        "en": "Strawberry"
+      },
+      "size": [
+        330,
+        599
+      ]
+    },
+    {
+      "id": "fruits-avocat",
+      "cat": "fruits",
+      "price": 120,
+      "name": {
+        "ar": "بصوص الأفوكادو",
+        "fr": "Sauce Avocat",
+        "en": "Avocado Sauce"
+      },
+      "size": [
+        720,
+        532
+      ]
+    },
+    {
+      "id": "fruits-mangue",
+      "cat": "fruits",
+      "price": 120,
+      "name": {
+        "ar": "بصوص المانجو",
+        "fr": "Sauce Mangue",
+        "en": "Mango Sauce"
+      },
+      "size": [
+        720,
+        454
+      ]
+    }
+  ],
+  "extraGroups": [
+    {
+      "id": "menu",
+      "name": {
+        "ar": "أضف إلى طلبك",
+        "fr": "Formule",
+        "en": "Meal add-on"
+      }
+    },
+    {
+      "id": "extra",
+      "name": {
+        "ar": "إضافات",
+        "fr": "Extras",
+        "en": "Extras"
+      }
+    }
+  ],
+  "extras": [
+    {
+      "id": "combo",
+      "group": "menu",
+      "price": 50,
+      "name": {
+        "ar": "بطاطس + مشروب غازي",
+        "fr": "Frites + soda",
+        "en": "Fries + soda"
+      }
+    },
+    {
+      "id": "egg",
+      "group": "extra",
+      "price": 20,
+      "name": {
+        "ar": "بيضة",
+        "fr": "Œuf",
+        "en": "Egg"
+      }
+    },
+    {
+      "id": "cheddar",
+      "group": "extra",
+      "price": 30,
+      "name": {
+        "ar": "شيدر",
+        "fr": "Cheddar",
+        "en": "Cheddar"
+      }
+    },
+    {
+      "id": "jambon",
+      "group": "extra",
+      "price": 30,
+      "name": {
+        "ar": "جامبون",
+        "fr": "Jambon",
+        "en": "Jambon"
+      }
+    },
+    {
+      "id": "nugget",
+      "group": "extra",
+      "price": 100,
+      "name": {
+        "ar": "ناجت (5 قطع)",
+        "fr": "Nugget (5 pcs)",
+        "en": "Nuggets (5 pcs)"
+      }
+    },
+    {
+      "id": "frites",
+      "group": "extra",
+      "price": 50,
+      "name": {
+        "ar": "بطاطس",
+        "fr": "Frites",
+        "en": "Fries"
+      }
+    },
+    {
+      "id": "gratine",
+      "group": "extra",
+      "price": 50,
+      "name": {
+        "ar": "غراتينيه",
+        "fr": "Gratiné",
+        "en": "Gratin topping"
+      }
+    },
+    {
+      "id": "fromage-pizza",
+      "group": "extra",
+      "price": 50,
+      "name": {
+        "ar": "جبن بيتزا",
+        "fr": "Fromage pizza",
+        "en": "Pizza cheese"
+      }
+    },
+    {
+      "id": "soda",
+      "group": "extra",
+      "price": 30,
+      "name": {
+        "ar": "مشروب غازي",
+        "fr": "Soda",
+        "en": "Soda"
+      }
+    }
+  ],
+  "offers": []
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gusto — QR</title>
+  <style>
+    body { margin: 0; background: #2b0809; font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+    main { width: 105mm; max-width: 94vw; background: #8f1613; color: #fff; text-align: center; padding: 9mm 7mm; border-radius: 8mm; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .logo { display: flex; justify-content: center; align-items: center; gap: 4mm; }
+    .logo img.mark { width: auto; height: 34mm; background: none; padding: 0; margin: 0; border-radius: 0; image-rendering: auto; }
+    img { width: 64mm; max-width: 100%; background: #fff; padding: 4mm; border-radius: 5mm; margin: 7mm 0 5mm; image-rendering: pixelated; box-sizing: border-box; }
+    p { margin: 1.5mm 0; font-weight: 800; font-size: 13pt; }
+    .back { display: inline-block; margin-top: 4mm; color: #fff; font-weight: 800; }
+    @page { size: A6; margin: 0; }
+    @media print { .back { display: none; } body { background: #8f1613; display: block; min-height: 0; } main { border-radius: 0; width: 105mm; height: 148mm; max-width: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo"><img class="mark" src="img/logo.webp" alt="Gusto"></div>
+    <img src="img/qr.png" alt="QR">
+    <p dir="rtl" lang="ar">امسح لفتح المنيو</p>
+    <p>Scannez pour voir le menu</p>
+    <p lang="en">Scan to see the menu</p>
+    <p style="font-size:9pt;opacity:.85">نسخة تجريبية غير رسمية · Démo non officielle · Unofficial demo</p>
+    <a class="back" href="./">← المنيو · Menu</a>
+  </main>
+</body>
+</html>
