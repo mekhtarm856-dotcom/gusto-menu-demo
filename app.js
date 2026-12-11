@@ -325,8 +325,28 @@ try {
 // keeps the whole menu on the phone, so it opens without a connection
 // and says so once, when every file is stored: only then is it safe to go offline
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch((err) => console.warn(err));
-  navigator.serviceWorker.ready.then(() => {
+  // A newer menu takes over by itself. The page then reloads, so a customer never
+  // browses a mix of old and new: at once if nothing was touched yet, otherwise
+  // as soon as the menu is put away.
+  const sw = navigator.serviceWorker;
+  const hadWorker = Boolean(sw.controller);
+  let stale = false;
+  let touched = false;
+  const refresh = () => {
+    if (!stale || (touched && !document.hidden)) return;
+    stale = false;
+    location.reload();
+  };
+  addEventListener('pointerdown', () => { touched = true; }, { once: true, capture: true });
+  sw.addEventListener('controllerchange', () => { if (hadWorker) { stale = true; refresh(); } });
+  // ask the server for a newer version at every opening and every return
+  sw.register('sw.js', { updateViaCache: 'none' }).then((registration) => {
+    const check = () => registration.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.hidden) refresh(); else check(); });
+    addEventListener('online', check);
+    check();
+  }).catch((err) => console.warn(err));
+  sw.ready.then(() => {
     const key = `${menu?.brand.id}-offline`;
     if (!menu || store.get(key)) return;
     store.set(key, '1');
