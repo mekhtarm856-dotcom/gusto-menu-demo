@@ -1,0 +1,126 @@
+/* Gusto — Mexican red and warm clay, the triangles and diamonds of its logo */
+:root { --display: "Marker Felt", "Avenir Next Condensed", "Roboto Condensed", system-ui, sans-serif; --pop: cubic-bezier(.25, 1.5, .45, 1); --teal: #1f7f78; --clay: #ee6c44;
+  --picado: conic-gradient(from 150deg at 50% 0, #1f7f78 60deg, transparent 0) 0 0 / 26px 100% repeat-x, conic-gradient(from 150deg at 50% 0, #ffb41f 60deg, transparent 0) 13px 0 / 26px 100% repeat-x; }
+[data-theme=night] { --bg: var(--night); --fg: var(--cream); --hi: var(--accent); }
+[data-theme=sun] { --bg: var(--sun); --fg: var(--cream); --hi: #fff; }
+h1, h2, h3, .price, .g-foot text { font-family: var(--display); font-weight: 700; }
+:lang(ar) :is(h1, h2, h3) { font-family: var(--text); font-weight: 900; }
+
+.mascot, .wordmark { background: var(--mascot) center / contain no-repeat; aspect-ratio: 930 / 1200; }
+.wordmark { background-image: var(--wordmark); aspect-ratio: 930 / 265; }
+.brand .mascot { height: 50px; }
+.langs button[aria-pressed=true] { background: var(--cream); color: var(--ink); }
+.chapters { background: rgb(43 8 9 / .92); color: var(--cream); border: 1.5px solid rgb(255 211 122 / .5); }
+.chapters button[aria-current=true] { background: var(--accent); color: var(--ink); }
+
+/* ---------- opening two seconds ---------- */
+.intro { background: #8f1613; }
+.intro svg { position: absolute; top: 50%; left: 50%; width: 190vmax; height: 190vmax; margin: -95vmax; }
+.intro svg g { transform-origin: 0 0; animation: i-bloom .75s calc(var(--i) * .11s) var(--pop) both; }
+@keyframes i-bloom { from { transform: scale(0) rotate(calc(var(--turn) * -1)); } }
+.i-logo { position: absolute; top: 50%; left: 50%; width: 38vw; max-width: 200px; aspect-ratio: 930 / 1200; translate: -50% -50%; background: url(img/logo.webp) center / contain no-repeat; animation: i-drop .65s .55s var(--pop) both; }
+@keyframes i-drop { from { opacity: 0; transform: translateY(-46vh) rotate(-30deg) scale(1.7); } }
+.intro.out { animation: i-iris .46s cubic-bezier(.7, 0, .3, 1) both; }
+@keyframes i-iris { from { clip-path: polygon(50% -70%, 220% 50%, 50% 170%, -120% 50%); } to { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); } }
+
+/* ---------- the deck: fourteen lotería cards on one screen ---------- */
+.lobby { min-height: 520px; align-items: center; gap: 6px; padding-inline: 10px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); background: repeating-radial-gradient(circle at 50% 8%, rgb(0 0 0 / .1) 0 30px, transparent 30px 62px), radial-gradient(120% 80% at 50% 10%, #e2473a, #b81f19 55%, #6f100e) #8f1613; }
+.picado { position: absolute; left: -26px; right: -26px; height: 14px; pointer-events: none; background: var(--picado); animation: march 2.6s linear infinite; }
+.picado.top { top: 0; scale: 1 -1; }
+.picado.bottom { bottom: 0; animation-direction: reverse; }
+@keyframes march { to { translate: 26px 0; } }
+.entered .lobby [data-in] { animation: drop .8s calc(var(--i) * 70ms) var(--pop) backwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-40px) scale(.6) rotate(-12deg); } }
+
+.crest { position: relative; flex: none; height: 12svh; min-height: 66px; max-height: 128px; aspect-ratio: 1; display: grid; place-items: center; }
+.crest .rays { position: absolute; width: 190%; height: 190%; top: -45%; left: -45%; opacity: .16; animation: turn 40s linear infinite; pointer-events: none; }
+.crest .mascot { position: relative; height: 100%; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .45)); animation: sway 4s ease-in-out infinite; transform-origin: 50% 30%; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes sway { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+.ask { position: relative; flex: none; font: 700 clamp(.95rem, 4.4vw, 1.2rem)/1.3 var(--display); color: #ffd37a; text-shadow: 0 2px 0 var(--night); }
+:lang(ar) .ask { font-family: var(--text); font-weight: 900; }
+
+.deck { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 3px; border-radius: 9px; background: var(--cream); color: var(--ink); box-shadow: 0 5px 0 rgb(43 8 9 / .75), 0 10px 16px rgb(0 0 0 / .3); transition: transform .22s var(--pop), box-shadow .22s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.card.wide { grid-column: span 2; }
+.card.down { transform: perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.94); box-shadow: 0 2px 0 rgb(43 8 9 / .75), 0 4px 8px rgb(0 0 0 / .3); transition-duration: .07s; }
+.card.last { box-shadow: 0 0 0 3px var(--accent), 0 5px 0 3px rgb(43 8 9 / .75); }
+.card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.field { position: relative; flex: 1; min-height: 0; display: block; overflow: hidden; border-radius: 6px 6px 0 0; border: 1.5px solid var(--night); background: var(--f); }
+/* painted sun rays behind every drawing, and a row of teeth along the bottom */
+.field::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 50% 50%, var(--ray) 0 9deg, transparent 9deg 22.5deg); }
+.field::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: conic-gradient(from 150deg at 50% 0, var(--tooth) 60deg, transparent 0) 0 0 / 12px 100% repeat-x; }
+.card.red { --f: #d8362a; --ray: rgb(255 180 31 / .3); --tooth: #ffb41f; }
+.card.amber { --f: #ffb41f; --ray: rgb(255 243 228 / .45); --tooth: #c4271f; }
+.card.teal { --f: #1f7f78; --ray: rgb(255 243 228 / .14); --tooth: #ffb41f; }
+.card.navy { --f: #14384f; --ray: rgb(31 127 120 / .55); --tooth: #ee6c44; }
+.card.clay { --f: #ee6c44; --ray: rgb(255 211 122 / .4); --tooth: #2b0809; }
+.card.cream { --f: #ffe3bd; --ray: rgb(238 108 68 / .26); --tooth: #1f7f78; }
+.card.night { --f: #3a0d0e; --ray: rgb(255 180 31 / .35); --tooth: #ffb41f; }
+.field i { position: absolute; z-index: 1; top: 2px; inset-inline-start: 4px; min-width: 18px; padding: 0 3px; border-radius: 5px; background: var(--cream); font: 700 .66rem/1.45 var(--display); font-style: normal; text-align: center; direction: ltr; }
+.art { position: absolute; z-index: 1; left: 6%; right: 6%; top: 7%; bottom: 11%; width: 88%; height: 82%; overflow: visible; fill: none; stroke: #2b0809; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .3)); animation: bob 3.2s calc(var(--i) * -.45s) ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(2deg); } }
+.art .a { fill: #ffc43d; } .art .r { fill: #e2473a; } .art .g { fill: #63ab45; } .art .c { fill: #fff6ea; } .art .o { fill: #f08457; } .art .b { fill: #f0a540; } .art .d { fill: #7a3417; }
+/* on the darkest cards the loose strokes (steam, straws) are drawn light */
+.card:is(.navy, .night, .teal) .art > path:not([class]) { stroke: #ffe3bd; }
+.card:is(.navy, .night, .teal) .art > path.d:not([d$=Z]) { stroke: #2b0809; }
+.card > b { flex: none; display: grid; place-items: center; height: 24px; overflow: hidden; padding: 0 2px; font: 700 clamp(.78rem, 3.7vw, 1rem)/1.05 var(--display); white-space: nowrap; text-align: center; }
+:lang(ar) .card > b { font-family: var(--text); font-weight: 900; font-size: clamp(.78rem, 3.6vw, .95rem); }
+.card.wide .art { left: 2%; width: 96%; }
+.card.wide > b { font-size: clamp(1rem, 5vw, 1.35rem); height: 28px; }
+/* a glint travels across the deck, one card after the other */
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .55) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat; animation: glint 7s calc(2.2s + var(--i) * .16s) ease-in-out infinite; }
+@keyframes glint { 0% { background-position: 160% 0; } 14%, 100% { background-position: -60% 0; } }
+.entered .card { animation: deal .6s calc(120ms + var(--i) * 38ms) var(--pop) backwards; }
+@keyframes deal { from { opacity: 0; transform: perspective(600px) translateY(46px) rotateY(-100deg) scale(.7); } }
+
+/* ---------- the way in ---------- */
+.veil .sun { position: absolute; width: 60vmin; height: 60vmin; margin: -30vmin; will-change: transform; }
+.veil .card.flying { position: absolute; margin: 0; will-change: transform; animation: none; transition: none; box-shadow: 0 8px 20px rgb(0 0 0 / .45); }
+.veil .card.flying::after { animation: none; }
+
+/* ---------- a section: the dish on a painted medallion ---------- */
+.stage { background-image: radial-gradient(90% 55% at 50% 38%, rgb(255 140 70 / .28), transparent 70%); }
+.over { left: -30%; right: -30%; top: 15%; text-align: center; white-space: nowrap; font: 700 min(30vw, 18svh)/1.2 var(--display); color: var(--hi); opacity: .11; }
+:lang(ar) .over { font-family: var(--text); font-weight: 900; font-size: min(24vw, 15svh); }
+.strip { left: -40%; right: -40%; height: 14px; background: var(--picado); opacity: .85; }
+.strip.s1 { bottom: 0; }
+.strip.s2 { top: calc(var(--bar) + 46px); scale: 1 -1; opacity: .5; }
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 22px 22px rgb(0 0 0 / .45)); }
+.food { inset: 6% 9%; }
+.food img { filter: drop-shadow(0 16px 12px rgb(0 0 0 / .5)) saturate(1.1) contrast(1.03); }
+.info { gap: 7px; padding-top: 10px; }
+.info h3 { font-size: clamp(1.8rem, 8.4vw, 3rem); text-shadow: 0 3px 0 rgb(0 0 0 / .35); }
+/* the price sits on a stepped stone */
+.info .price { order: -1; margin-top: -34px; z-index: 2; padding: 3px 30px 5px; background: var(--accent); color: var(--ink); font-size: clamp(1.9rem, 8.5vw, 2.6rem); filter: drop-shadow(0 6px 8px rgb(0 0 0 / .4));
+  clip-path: polygon(0 30%, 6% 30%, 6% 15%, 12% 15%, 12% 0, 88% 0, 88% 15%, 94% 15%, 94% 30%, 100% 30%, 100% 70%, 94% 70%, 94% 85%, 88% 85%, 88% 100%, 12% 100%, 12% 85%, 6% 85%, 6% 70%, 0 70%); }
+.ings { column-gap: 0; row-gap: 0; }
+.ings li:not(:last-child)::after { content: "◆"; font-size: .5em; color: var(--accent); margin-inline: 7px; vertical-align: .25em; }
+.cnote { color: #ffd37a; opacity: 1; }
+.pager { padding-bottom: 12px; }
+.dot::before { border-radius: 1px; rotate: 45deg; }
+.dot[aria-current=true]::before { rotate: 0deg; border-radius: 99px; }
+.arrow { color: var(--hi); }
+
+/* offers, QR, goodbye, price list */
+.board h2 { color: var(--accent); }
+.offer { background: var(--accent); color: var(--ink); }
+.pill.dark { background: var(--night); border-color: var(--night); color: var(--cream); }
+.g-foot { color: var(--accent); }
+footer .mascot { height: 210px; }
+.bye { font-style: italic; }
+dialog header { background: #c4271f; color: #fff; }
+dialog .x { background: var(--night); color: var(--cream); }
+
+@media (max-height: 700px) {
+  .crest { height: 10svh; min-height: 56px; }
+  .ask { display: none; }
+  .deck { gap: 6px; }
+  .card > b { height: 20px; }
+  .info .price { font-size: 1.6rem; margin-top: -24px; } .info h3 { font-size: 1.5rem; }
+}
+/* a phone held sideways: five cards across instead of three */
+@media (max-height: 560px) and (min-width: 600px) {
+  .lobby { min-height: 0; } .crest { display: none; }
+  .deck { max-width: 900px; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+}

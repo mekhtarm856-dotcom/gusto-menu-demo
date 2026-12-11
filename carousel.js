@@ -16,16 +16,15 @@ const LOCK = 8; // px before a touch is declared horizontal or vertical
 const FLICK = 300; // px/s that turns a short swipe into a page turn
 const COMMIT = 0.22; // share of a page that a slow drag must cross
 
-export function createCarousel(chapter, { start = 0, animated, onChange }) {
+export function createCarousel(chapter, { start = 0, animated, onChange, pose }) {
   const stage = $('.stage', chapter);
-  const scenes = $$('.scene', chapter).map((el) => ({ el, plate: $('.plate', el), food: $('.food', el), info: $('.info', el), num: $('.num', el), img: $('img', el), shown: false }));
-  const deep = chapter.classList.contains('frames'); // framed photographs get an inner parallax
+  const scenes = $$('.scene', chapter).map((el) => ({ el, plate: $('.plate', el), food: $('.food', el), info: $('.info', el), fx: $('.fx', el), img: $('.food img', el), sheen: $('.sheen', el), badge: $('.badge', el), shown: false }));
   const dots = $$('.dot', chapter);
   const count = $('.count b', chapter);
   const prev = $('.arrow.prev', chapter);
   const next = $('.arrow.next', chapter);
-  const word = $('.g-cat', chapter);
-  const crumbs = $$('.crumbs i', chapter);
+  // background shapes travel less than the dish, which reads as depth
+  const layers = $$('[data-depth]', chapter).map((el) => ({ el, depth: +el.dataset.depth, spin: +(el.dataset.spin || 0) }));
   const last = scenes.length - 1;
   const clamp = (n) => Math.max(0, Math.min(last, n));
 
@@ -47,20 +46,9 @@ export function createCarousel(chapter, { start = 0, animated, onChange }) {
       const shown = a < 0.999 && !(jump && n === jump.slot);
       if (shown !== s.shown) { s.shown = shown; s.el.classList.toggle('shown', shown); }
       if (!shown) return;
-      const x = d * pitch;
-      s.plate.style.transform = `translate3d(${x}px,0,0) rotate(${d * 8}deg) scale(${1 - a * 0.22})`;
-      s.plate.style.opacity = 1 - a * a;
-      s.food.style.transform = `translate3d(0,${-a * 32}px,0)`;
-      // the photograph trails inside its frame, like a camera panning past the dish
-      if (deep) s.img.style.transform = `translate3d(${-d * 13}%,0,0) scale(${1.04 + Math.min(a, 1) * 0.26})`;
-      s.info.style.transform = `translate3d(${x}px,0,0)`;
-      s.info.style.opacity = Math.max(0, 1 - a * 1.5);
-      s.num.style.transform = `translate3d(${x * 0.45}px,0,0)`;
-      s.num.style.opacity = Math.max(0, 1 - a * 1.5);
+      pose(s, d, a, pitch);
     });
-    // background layers travel less, which reads as depth
-    word.style.transform = `translate3d(${4.5 - (9 * pos) / Math.max(last, 1)}%,0,0)`;
-    crumbs.forEach((el, i) => { el.style.transform = `translate3d(${-pos * (30 + i * 14)}px,0,0) rotate(${pos * (40 + i * 12)}deg)`; });
+    layers.forEach(({ el, depth, spin }) => { el.style.transform = `translate3d(${-pos * depth}px,0,0) rotate(${pos * spin}deg)`; });
   }
 
   const request = () => { if (!frame) frame = requestAnimationFrame(tick); };
@@ -90,13 +78,22 @@ export function createCarousel(chapter, { start = 0, animated, onChange }) {
   }
 
   /** Paints and decodes the neighbours while nothing is moving, so no swipe pays for it. */
+  // Only sections on or next to the screen do this: a phone cannot hold every
+  // picture of a long menu decoded and layered at once.
+  let live = false;
   function prepare() {
     scenes.forEach((s, n) => {
       const away = Math.abs(n - index);
-      s.el.classList.toggle('near', away <= 1);
-      if (away <= 2 && s.img.loading === 'lazy') { s.img.loading = 'eager'; s.img.decode?.().catch(() => {}); }
+      s.el.classList.toggle('near', live && away <= 1);
+      if (live && away <= 2 && s.img.loading === 'lazy') { s.img.loading = 'eager'; s.img.decode?.().catch(() => {}); }
     });
   }
+  const watch = new IntersectionObserver(([entry]) => {
+    live = entry.isIntersecting;
+    chapter.classList.toggle('live', live);
+    prepare();
+  }, { rootMargin: '100% 0px' });
+  watch.observe(chapter);
 
   /** Travels to `index` from wherever `pos` is now. */
   function release(speed) {
@@ -246,6 +243,6 @@ export function createCarousel(chapter, { start = 0, animated, onChange }) {
     next: () => go(index + 1),
     prev: () => go(index - 1),
     get index() { return index; },
-    destroy() { resize.disconnect(); cancelAnimationFrame(frame); }
+    destroy() { resize.disconnect(); watch.disconnect(); cancelAnimationFrame(frame); }
   };
 }

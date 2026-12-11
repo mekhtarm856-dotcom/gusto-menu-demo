@@ -1,5 +1,6 @@
 // Display-only cinematic menu. Content and brand come from data/menu.json.
 import { createCarousel } from './carousel.js';
+import * as brand from './entry.js'; // this restaurant's own design
 import { LANGS, T } from './i18n.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -13,7 +14,7 @@ const store = {
 let menu;
 let media; // gsap.matchMedia, reverted before every re-render
 const asked = new URLSearchParams(location.search).get('lang');
-let lang = T[asked] ? asked : 'ar';
+let lang = Object.hasOwn(T, asked) ? asked : 'fr'; // French unless this visitor chose otherwise
 
 // a restaurant may override any interface string in menu.json
 const t = (k) => menu?.strings?.[lang]?.[k] ?? T[lang][k];
@@ -23,7 +24,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const badge = () => `<span class="badge">${esc(t('best'))}</span>`;
 const src = (i) => `img/dish/${i.img || i.id}.webp`;
 const framed = () => menu.brand.photoStyle === 'frame'; // full photographs instead of cut-outs
-const illus = () => (menu.brand.illustrative ? `<span class="illus">${esc(t('illus'))}</span>` : '');
+const illus = (i) => (i.illus || menu.brand.illustrative ? `<span class="illus">${esc(t('illus'))}</span>` : '');
 const dishImg = (i, extra = '') => `<img src="${src(i)}" width="${i.size[0]}" height="${i.size[1]}" alt="${esc(name(i))}" decoding="async" ${extra}>`;
 
 /** A giant word that always fills its width, whatever the script or font. */
@@ -32,28 +33,15 @@ const giant = (word, cls) => `
     <text x="500" y="205" text-anchor="middle" textLength="${cls === 'g-cat' ? 880 : 980}" lengthAdjust="spacingAndGlyphs">${esc(word)}</text>
   </svg>`;
 
-const steam = '<span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>';
-
-/* ---------- markup ---------- */
-function heroHTML() {
-  const i = menu.items.find((x) => x.id === menu.brand.hero);
-  const layer = (part) => `<div class="layer ${part}">${dishImg(i, part === 'mid' || part === 'solo' ? 'fetchpriority="high"' : 'aria-hidden="true"')}</div>`;
-  const style = menu.brand.heroStyle || 'layers';
-  return `
-  <section class="hero" data-theme="sun">
-    <div class="light" aria-hidden="true"></div>
-    ${giant(menu.brand.name.toUpperCase(), 'g-hero')}
-    <div class="hero-brand"><span class="mascot"></span><span class="wordmark"></span></div>
-    <div class="burger ${style}"${style === 'layers' ? '' : ` style="aspect-ratio:${i.size[0]} / ${i.size[1]}"`}>${steam}${style === 'layers' ? `${layer('top')}${layer('mid')}${layer('bot')}` : layer('solo')}<span class="ground" aria-hidden="true"></span>${illus()}</div>
-    <div class="hero-tag">
-      ${i.best ? `<p class="chip-best">★ ${esc(t('best'))}</p>` : ''}
-      <h2>${esc(name(i))}</h2>
-      <p class="price">${money(i.price)}</p>
-    </div>
-    <h1 class="kicker">${esc(t('kicker'))}</h1>
-    <p class="cue" aria-hidden="true">${esc(t('scroll'))}</p>
-  </section>`;
+/** Three ingredients or more read as a list, anything else stays a sentence. */
+function ingredients(text) {
+  const parts = text.split(/[،,]/).map((p) => p.trim()).filter(Boolean);
+  return parts.length < 3 ? `<p class="desc">${esc(text)}</p>`
+    : `<ul class="ings" aria-label="${esc(t('ingredients'))}">${parts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`;
 }
+
+/** What a brand module needs to draw its screens. */
+const kit = () => ({ menu, lang, t, name, esc, pad, money, animated, enter, count: (id) => menu.items.filter((i) => i.cat === id).length });
 
 const tags = (i) => [
   i.signature && `<b class="sign">★ ${esc(t('signature'))}</b>`,
@@ -61,25 +49,21 @@ const tags = (i) => [
 ].filter(Boolean).join('');
 
 function sceneHTML(i, n, c) {
-  const art = `<div class="food" style="--ar:${(i.size[0] / i.size[1]).toFixed(3)}">${c.cold || framed() ? '' : steam}${dishImg(i, 'loading="lazy" draggable="false"')}${framed() ? illus() : ''}${i.best ? badge() : ''}</div>`;
   const extra = i.plusGroup ? menu.extras.filter((e) => e.group === i.plusGroup) : [];
   return `
   <article class="scene" data-id="${i.id}" aria-label="${esc(name(i))}">
-    <span class="num" aria-hidden="true">${pad(n + 1)}</span>
     <div class="plate">
-      <div class="tilt">${framed() ? art : `
-        <span class="tray" aria-hidden="true"><span class="liner"></span></span>
-        <span class="ground" aria-hidden="true"></span>
-        ${art}`}
-      </div>
+      ${brand.decor?.(i, n) ?? ''}
+      <div class="food">${dishImg(i, 'loading="lazy" draggable="false"')}${framed() ? '<span class="sheen" aria-hidden="true"></span>' : ''}${framed() || i.illus ? illus(i) : ''}</div>
+      ${i.best ? badge() : ''}
     </div>
     <div class="info">
       <h3>${esc(name(i))}</h3>
       <p class="price">${money(i.price)}</p>
       ${tags(i) ? `<p class="tags">${tags(i)}</p>` : ''}
-      ${i.desc?.[lang] ? `<p class="desc">${esc(i.desc[lang])}</p>` : ''}
+      ${i.desc?.[lang] ? ingredients(i.desc[lang]) : ''}
       ${c.note ? `<p class="cnote">${esc(c.note[lang])}</p>` : ''}
-      ${i.flavors ? `<p class="flavors"><span>${esc(t('flavors'))}</span>${i.flavors.map((f) => `<b>${esc(menu.flavors[f][lang])}</b>`).join('')}</p>` : ''}
+      ${i.flavors ? `<p class="flavors"><span class="sr">${esc(t('flavors'))}</span>${i.flavors.map((f) => `<b>${esc(menu.flavors[f][lang])}</b>`).join('')}</p>` : ''}
       ${extra.map((e) => `<p class="plus">+ ${esc(name(e))} ${money(e.price)}</p>`).join('')}
     </div>
   </article>`;
@@ -90,15 +74,13 @@ const arrow = (kind, path) => `
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>
   </button>`;
 
-function chapterHTML(c) {
+function chapterHTML(c, n) {
   const items = menu.items.filter((i) => i.cat === c.id);
   return `
   <section class="chapter${framed() ? ' frames' : ''}" id="cat-${c.id}" data-theme="${c.theme}" aria-labelledby="h-${c.id}">
     <div class="stage">
-      <div class="light" aria-hidden="true"></div>
       <h2 class="sr" id="h-${c.id}">${esc(name(c))}</h2>
-      ${giant(name(c).toLocaleUpperCase(lang), 'g-cat')}
-      <div class="crumbs" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
+      <div class="deco" aria-hidden="true">${brand.backdrop?.(c, n, kit()) ?? ''}</div>
       <div class="scenes">${items.map((i, k) => sceneHTML(i, k, c)).join('')}</div>
       ${items.length > 1 ? `${arrow('next', 'M15 4 7 12l8 8')}${arrow('prev', 'M9 4l8 8-8 8')}` : ''}
       <div class="pager">
@@ -177,74 +159,35 @@ function animate() {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   media = gsap.matchMedia();
-  media.add({
-    ok: '(prefers-reduced-motion: no-preference)',
-    wide: '(min-width: 821px)',
-    fine: '(pointer: fine)'
-  }, (ctx) => {
-    const { ok, wide, fine } = ctx.conditions;
-    if (!ok) return undefined;
+  media.add('(prefers-reduced-motion: no-preference)', () => {
     document.documentElement.classList.add('motion');
     const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
-
-    heroTimeline(gsap, wide, dir);
-    $$('.chapter').forEach((chapter) => chapterEntrance(gsap, chapter));
-
+    $$('.chapter').forEach((chapter) => gsap.fromTo($('.deco', chapter), { yPercent: 14 }, {
+      yPercent: -10, ease: 'none', scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true }
+    }));
     $$('.reveal').forEach((el) => gsap.from(el, {
       y: 70, autoAlpha: 0, scale: 0.94, duration: 0.9, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%' }
     }));
     gsap.from('.g-foot', { xPercent: -25 * dir, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
-    // desktop: the plate leans towards the pointer
-    let off;
-    if (fine) {
-      const move = (e) => {
-        if (e.buttons) return; // a dish being dragged must not wobble
-        const x = e.clientX / innerWidth - 0.5;
-        const y = e.clientY / innerHeight - 0.5;
-        gsap.to('.scene.is-active .tilt, .hero .burger',{ rotationY: x * 12, rotationX: -y * 8, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
-      };
-      addEventListener('pointermove', move, { passive: true });
-      off = () => removeEventListener('pointermove', move);
-    }
-    return () => { off?.(); document.documentElement.classList.remove('motion'); };
+    return () => document.documentElement.classList.remove('motion');
   });
 }
 
-function heroTimeline(gsap, wide, dir) {
-  // entrance
-  gsap.from('.g-hero', { scale: 1.5, autoAlpha: 0, duration: 1.1, ease: 'power4.out' });
-  gsap.from('.hero .layer', { y: (n) => [-260, -140, -60][n], autoAlpha: 0, duration: 1, stagger: { each: 0.09, from: 'end' }, ease: 'back.out(1.3)' });
-
-  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=250%', pin: true, scrub: 0.7 } });
-  const sliced = Boolean($('.hero .top'));
-  if (sliced) tl.to('.hero .top', { yPercent: -21, rotation: -5 }, 0).to('.hero .bot', { yPercent: 17, rotation: 3 }, 0);
-  else tl.to('.hero .solo', { rotation: -6, yPercent: -3 }, 0);
-  tl.to('.cue, .kicker', { autoAlpha: 0, duration: 0.3 }, 0)
-    .to('.hero .burger', { scale: wide ? 0.86 : 0.8, x: wide ? () => -innerWidth * 0.17 * dir : 0, y: wide ? 0 : () => -innerHeight * 0.07 }, 0)
-    .fromTo('.g-hero', { scale: 1, yPercent: 0, opacity: 1 }, { scale: 1.18, yPercent: -28, opacity: 0.12, immediateRender: false }, 0)
-    .to('.hero-brand', { y: -40, autoAlpha: 0, duration: 0.4 }, 0)
-    .fromTo('.hero-tag > *', { x: 90 * dir, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: 0.1, duration: 0.4, ease: 'power3.out' }, 0.35)
-    .to(sliced ? '.hero .top, .hero .bot' : '.hero .solo', { yPercent: 0, rotation: 0, duration: 0.45, ease: 'back.in(1.4)' }, 1.25)
-    // the dish stays on screen and the first section slides up over it, so there is never a blank screen
-    .to({}, { duration: 1.13 }, 1.7);
-}
-
-/** Vertical scrolling only brings a section in; it never changes the dish. */
-function chapterEntrance(gsap, chapter) {
-  const trigger = { trigger: chapter, start: 'top bottom', end: 'top top', scrub: true };
-  const stage = $('.stage', chapter);
-  gsap.fromTo(stage, { clipPath: 'inset(12% 9% 0% 9% round 56px)' }, {
-    clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: trigger,
-    // once fully in, drop the mask: Safari pays for it on every frame of a swipe
-    onUpdate() { if (this.progress() > 0.995) stage.style.clipPath = 'none'; }
-  });
-  gsap.fromTo($('.scenes', chapter), { y: 110, scale: 0.86 }, { y: 0, scale: 1, ease: 'power1.out', scrollTrigger: { ...trigger } });
+/** `.in` while a screen is visible: it plays the entrance and keeps idle animations running. */
+let seen;
+function watchScreens() {
+  seen?.disconnect();
+  seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.intersectionRatio >= 0.35) e.target.classList.add('in');
+    else if (!e.isIntersecting) e.target.classList.remove('in');
+  }), { threshold: [0, 0.35] });
+  $$('.lobby, .chapter').forEach((el) => seen.observe(el));
 }
 
 /* ---------- page ---------- */
 let spy;
+let leave; // cleanup of the brand's opening screen
 let carousels = new Map(); // category id -> carousel
 const positions = {}; // remembered dish per category, so a language switch keeps it
 
@@ -256,16 +199,19 @@ function render() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   $('#langs').innerHTML = Object.entries(LANGS).map(([k, v]) =>
-    `<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${k === lang}" aria-label="${v}">${k === 'ar' ? 'ع' : k.toUpperCase()}</button>`).join('');
-  $('#chapters').innerHTML = menu.categories.map((c, n) =>
+    `<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${k === lang}" aria-label="${v}">${k.toUpperCase()}</button>`).join('');
+  $('#chapters').innerHTML = `<button type="button" class="home" data-home aria-label="${esc(t('sections'))}"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></button>` + menu.categories.map((c, n) =>
     `<button type="button" data-go="${c.id}"><i>${pad(n + 1)}</i>${esc(name(c))}</button>`).join('');
-  $('#top').innerHTML = heroHTML() + menu.categories.map(chapterHTML).join('') + outroHTML();
+  leave?.();
+  $('#top').innerHTML = brand.lobby(kit()) + menu.categories.map(chapterHTML).join('') + outroHTML();
+  leave = brand.mount($('.lobby'), kit());
   $('#listDialog').innerHTML = listHTML();
   carousels.forEach((c) => c.destroy());
   carousels = new Map(menu.categories.map((c) => [c.id, createCarousel($(`#cat-${c.id}`), {
-    start: positions[c.id], animated, onChange: (n) => { positions[c.id] = n; }
+    start: positions[c.id], animated, pose: brand.pose, onChange: (n) => { positions[c.id] = n; }
   })]));
   animate();
+  watchScreens();
   watchChapters();
 }
 
@@ -280,9 +226,7 @@ document.addEventListener('keydown', (ev) => {
 /** Marks the chapter under the middle of the screen and tints the header to match. */
 function watchChapters() {
   const update = () => {
-    // the pinned hero lives inside a spacer, which carries its real height
-    // last match wins: the first section slides over the pinned hero, so both cover the same spot
-    const under = (y) => $$('#top [data-theme]').findLast((s) => { const r = (s.closest('.pin-spacer') || s).getBoundingClientRect(); return r.top <= y + 1 && r.bottom > y + 1; });
+    const under = (y) => $$('#top [data-theme]').find((s) => { const r = s.getBoundingClientRect(); return r.top <= y + 1 && r.bottom > y + 1; });
     const mid = under(innerHeight / 2);
     $$('#chapters button').forEach((b) => {
       const on = mid?.id === `cat-${b.dataset.go}`;
@@ -295,9 +239,14 @@ function watchChapters() {
       b.setAttribute('aria-current', String(on));
     });
     $('#chapters').classList.toggle('hidden', !mid?.classList.contains('chapter'));
+    const kind = under(40);
+    document.body.dataset.view = kind?.classList.contains('lobby') ? 'lobby' : kind?.classList.contains('chapter') ? 'menu' : 'end';
     document.body.dataset.bar = under(40)?.dataset.theme || 'night';
-    // the phone's status bar takes the colour of the section under it
-    $('meta[name="theme-color"]').content = menu.brand.colors[document.body.dataset.bar];
+    // the phone's own bars take the colour of the section under them
+    // (older iOS reads theme-color, newer Safari reads the page background)
+    const top = under(40);
+    const tint = top && getComputedStyle(top).backgroundColor;
+    if (tint) $('meta[name="theme-color"]').content = document.body.style.backgroundColor = tint;
   };
   let queued = false;
   const onScroll = () => {
@@ -312,8 +261,26 @@ function watchChapters() {
 
 const chapterTop = (id) => Math.ceil(document.getElementById(`cat-${id}`).getBoundingClientRect().top + scrollY);
 
+const jumpTo = (id) => {
+  scrollTo({ top: chapterTop(id), behavior: 'instant' });
+  document.getElementById(`cat-${id}`).classList.add('in');
+};
+
+/** From the opening screen into a section, through the brand's own transition. */
+function enter(id, point) {
+  if (!(animated() && brand.travel)) { jumpTo(id); return; }
+  let arrived = false;
+  const jump = () => { if (!arrived) { arrived = true; jumpTo(id); } };
+  const busy = document.querySelector('.veil');
+  brand.travel(id, point, jump, kit());
+  // a transition that stalls (a throttled or backgrounded phone) must never trap the menu
+  const veil = !busy && document.querySelector('.veil');
+  if (veil) setTimeout(() => { jump(); veil.remove(); }, 2200);
+}
+
 document.addEventListener('click', (ev) => {
   const el = ev.target;
+  if (el.closest('[data-home], .brand')) { ev.preventDefault(); scrollTo({ top: 0, behavior: animated() ? 'smooth' : 'instant' }); return; }
   const langBtn = el.closest('[data-lang]');
   if (langBtn) {
     const current = $('#chapters [aria-current="true"]')?.dataset.go;
@@ -329,7 +296,7 @@ document.addEventListener('click', (ev) => {
     return;
   }
   const go = el.closest('[data-go]');
-  if (go) { scrollTo({ top: chapterTop(go.dataset.go), behavior: 'instant' }); return; }
+  if (go) { jumpTo(go.dataset.go); return; }
   if (el.closest('[data-list]')) { ev.preventDefault(); $('#listDialog').showModal(); $('#listDialog').scrollTop = 0; return; }
   if (el.closest('[data-close]') || el.id === 'listDialog') $('#listDialog').close();
 });
@@ -347,7 +314,7 @@ try {
   if (!res.ok) throw new Error(res.status);
   menu = await res.json();
   const saved = store.get(`${menu.brand.id}-lang`);
-  if (!T[asked] && T[saved]) lang = saved;
+  if (!Object.hasOwn(T, asked ?? '') && Object.hasOwn(T, saved ?? '')) lang = saved;
   applyBrand();
   render();
 } catch (err) {

@@ -7,8 +7,8 @@
   "display": "standalone",
   "background_color": "#8f1613",
   "theme_color": "#2b0809",
-  "lang": "ar",
-  "dir": "rtl",
+  "lang": "fr",
+  "dir": "ltr",
   "icons": [
     {
       "src": "img/icon-192.png",
